@@ -5,7 +5,20 @@
       "password": "Desk@81zse4"
     }
   },
+  "containerEnv": {{
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "CHANGE-ME"
+    }
+  },
   "containerEnv": {
+    "VNC_PASSWORD": "on"
+  },
+  "forwardPorts": [6080],
+  "postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-goodies thunar firefox && mkdir -p ~/.vnc && echo -e '#!/bin/sh\nstartxfce4 &' > ~/.vnc/xstartup && chmod +x ~/.vnc/xstartup"
+}
+
     "VNC_PASSWORD": "on"
   },
   "forwardPorts": [6080],
